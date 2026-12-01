@@ -30,8 +30,8 @@ def get_openai_client(api_key: str | None = None) -> OpenAI:
 def convert_to_markdown(content: bytes, filename: str) -> str:
     """Converts a document to markdown with anydoc (fallback: plain UTF-8)."""
     try:
-        if settings.extractor == "oscar":
-            return oscar.oscar_document_extractor(content, filename)
+        if settings.document_extractor == "oscar":
+            return oscar.oscar_document_extractor(content)
         else:
             return local.local_document_extractor(content, filename)
     except Exception as exc:
