@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     oscar_endpoint: str = ""
     oscar_doc_extractor_service_token: str = ""
     oscar_doc_extractor_service_name: str = ""
-    oscar_timeout_seconds: int = 30
+    oscar_request_timeout_seconds: int = 30
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

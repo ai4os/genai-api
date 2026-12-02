@@ -29,7 +29,7 @@ class OSCARService:
                 f"Missing OSCAR configuration: {', '.join(missing)}"
             )
         if (
-            settings.oscar_timeout_seconds <= 0
+            settings.oscar_request_timeout_seconds <= 0
         ):
             raise RuntimeError(
                 "[OSCAR] timeout_seconds must be greater than zero"
@@ -39,7 +39,7 @@ class OSCARService:
             access_token=access_token,
             endpoint=endpoint,
             service_name=service_name,
-            timeout_seconds=settings.oscar_timeout_seconds,
+            timeout_seconds=settings.oscar_request_timeout_seconds,
         )
         return oscar
 
