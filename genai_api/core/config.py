@@ -30,6 +30,12 @@ class Settings(BaseSettings):
     milvus_user: str = "root"
     milvus_pwd: str = ""
 
+    document_extractor: str = "local"  # "local" or "oscar"
+    oscar_endpoint: str = ""
+    oscar_doc_extractor_service_token: str = ""
+    oscar_doc_extractor_service_name: str = ""
+    oscar_request_timeout_seconds: int = 30
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @field_validator("cors_origins")
